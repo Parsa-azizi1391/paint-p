@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش  روبیک ۴ در ۴ </title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font Vazir -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #1a1a2e, #0f0f1a);
+            color: #eef2f7;
+            min-height: 100vh;
+            padding: 25px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* افکت پس‌زمینه داینامیک */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 70% 30%, rgba(255, 215, 0, 0.03), transparent 50%),
+                        radial-gradient(circle at 30% 70%, rgba(255, 215, 0, 0.02), transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            background: rgba(22, 24, 45, 0.6);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 60px;
+            padding: 35px 45px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 22px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-icon {
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(145deg, #f5c842, #e6b33a);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(245, 200, 66, 0.3);
+        }
+
+        .logo-icon i {
+            font-size: 2.6rem;
+            color: #0f0f1a;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo h1 {
+            font-weight: 900;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #f5d78a, #f5c842, #e6b33a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            font-size: 0.85rem;
+            background: rgba(255, 215, 0, 0.12);
+            padding: 4px 18px;
+            border-radius: 40px;
+            color: #d4c9b0;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            font-weight: 300;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 25px;
+            font-size: 1.4rem;
+            color: #7a85a8;
+        }
+
+        .header-icons i {
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .header-icons i:hover {
+            color: #f5c842;
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(145deg, rgba(245, 200, 66, 0.05), rgba(245, 200, 66, 0.01));
+            border-radius: 50px;
+            padding: 50px 40px;
+            margin-bottom: 55px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '4×4';
+            position: absolute;
+            right: -30px;
+            bottom: -30px;
+            font-size: 12rem;
+            font-weight: 900;
+            color: rgba(255, 215, 0, 0.02);
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #fff8eb;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 i {
+            color: #f5c842;
+            margin: 0 12px;
+            font-size: 2.6rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 750px;
+            margin: 18px auto 0;
+            color: #c8d2ea;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 10px 32px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #f0e5d0;
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+        }
+
+        .hero-badge i {
+            color: #f5c842;
+            margin-left: 10px;
+        }
+
+        .hero-badge:hover {
+            background: rgba(245, 200, 66, 0.08);
+            border-color: #f5c842;
+            transform: translateY(-2px);
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin: 55px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-right: 25px;
+            border-right: 8px solid #f5c842;
+            color: #f5ebd2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .section-title i {
+            color: #f5c842;
+            font-size: 2.2rem;
+        }
+
+        .section-sub {
+            color: #abb7d4;
+            margin-right: 33px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            border-right: 3px solid rgba(255, 215, 0, 0.15);
+            padding-right: 20px;
+        }
+
+        /* ===== CARDS ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+            margin: 30px 0 20px;
+        }
+
+        .card {
+            background: rgba(18, 20, 40, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 30px 25px;
+            border-radius: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f5c842, transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(245, 200, 66, 0.3);
+            box-shadow: 0 30px 50px -15px rgba(245, 200, 66, 0.15);
+        }
+
+        .card i {
+            font-size: 2.8rem;
+            color: #f5c842;
+            margin-bottom: 14px;
+            display: inline-block;
+            background: rgba(245, 200, 66, 0.06);
+            padding: 12px;
+            border-radius: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #f5e6c4;
+        }
+
+        .card p {
+            color: #bcc7de;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .card .step-tag {
+            display: inline-block;
+            background: linear-gradient(145deg, #f5c842, #dba62e);
+            color: #0b0e1a;
+            font-weight: 900;
+            padding: 2px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== STEP LIST ===== */
+        .step-list {
+            list-style: none;
+            margin: 20px 0 35px;
+        }
+
+        .step-list li {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px 32px;
+            margin-bottom: 14px;
+            border-radius: 80px;
+            border-right: 6px solid #f5c842;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            transition: 0.25s;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .step-list li:hover {
+            background: rgba(245, 200, 66, 0.04);
+            border-color: #f5c842;
+            transform: translateX(-5px);
+        }
+
+        .step-list li i {
+            color: #f5c842;
+            font-size: 1.6rem;
+            width: 44px;
+            text-align: center;
+        }
+
+        .step-list li strong {
+            color: #f5d78a;
+            margin-left: 10px;
+        }
+
+        /* ===== TABLES ===== */
+        .alg-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(10, 14, 26, 0.5);
+            border-radius: 32px;
+            overflow: hidden;
+            margin: 30px 0;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .alg-table th {
+            background: linear-gradient(145deg, #f5c842, #dba62e);
+            color: #0b0e1a;
+            font-weight: 900;
+            padding: 20px 24px;
+            font-size: 1.1rem;
+        }
+
+        .alg-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #d3ddf0;
+            font-weight: 300;
+        }
+
+        .alg-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .alg-table tr:hover td {
+            background: rgba(245, 200, 66, 0.03);
+        }
+
+        .alg-table .highlight {
+            color: #f5c842;
+            font-weight: 700;
+            font-family: 'Vazir', monospace;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            background: rgba(245, 200, 66, 0.06);
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* ===== ACCORDION ===== */
+        .accordion {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 32px;
+            padding: 8px 0;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            padding: 24px 34px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #f5ebd2;
+            cursor: default;
+        }
+
+        .accordion-header i:first-child {
+            color: #f5c842;
+            margin-left: 16px;
+        }
+
+        .accordion-header i:last-child {
+            color: #7a85a8;
+            font-size: 1rem;
+        }
+
+        .accordion-content {
+            padding: 0 34px 28px 34px;
+            color: #c8d3ea;
+            font-size: 1.02rem;
+            font-weight: 300;
+        }
+
+        /* ===== TWO COL ===== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 750px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 36px;
+            padding: 32px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            border-color: rgba(245, 200, 66, 0.15);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .info-box h4 {
+            font-size: 1.7rem;
+            color: #f5d78a;
+            margin-bottom: 16px;
+        }
+
+        .info-box h4 i {
+            color: #f5c842;
+            margin-left: 14px;
+        }
+
+        .info-box p {
+            color: #c8d3ea;
+            font-weight: 300;
+        }
+
+        .info-box .inline-code {
+            color: #f5c842;
+            font-weight: 700;
+            font-family: 'Vazir', monospace;
+            background: rgba(245, 200, 66, 0.06);
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+
+        /* ===== BADGE GROUP ===== */
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0 10px;
+        }
+
+        .badge-soft {
+            background: rgba(255, 215, 0, 0.06);
+            padding: 8px 28px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #e8ddc8;
+        }
+
+        .badge-soft i {
+            color: #f5c842;
+            margin-left: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 60px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: #7a85a8;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .footer i {
+            color: #f5c842;
+            margin: 0 6px;
+        }
+
+        .footer .social i {
+            font-size: 1.8rem;
+            margin: 0 12px;
+            transition: 0.3s;
+            cursor: default;
+            color: #5a6588;
+        }
+
+        .footer .social i:hover {
+            color: #f5c842;
+            transform: scale(1.15) translateY(-3px);
+        }
+
+        /* ===== FOOTER ENGLISH SIGNATURE ===== */
+        .footer-signature {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.06);
+            font-family: 'Vazir', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .footer-signature .en {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f5c842;
+            text-shadow: 0 0 30px rgba(245, 200, 66, 0.15);
+            background: linear-gradient(135deg, #f5d78a, #f5c842);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .footer-signature .fa-heart {
+            color: #ff6b6b;
+            -webkit-text-fill-color: #ff6b6b;
+            margin: 0 8px;
+        }
+
+        .footer-signature .fa-cube {
+            color: #f5c842;
+            -webkit-text-fill-color: #f5c842;
+            margin: 0 6px;
+        }
+
+        /* ===== SCROLL ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            background: #131a2a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #f5c842, #dba62e);
+            border-radius: 40px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .container {
+                padding: 20px;
+                border-radius: 30px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .hero h2 i {
+                font-size: 1.6rem;
+            }
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            .logo-icon {
+                width: 44px;
+                height: 44px;
+            }
+            .logo-icon i {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+                padding-right: 16px;
+            }
+            .step-list li {
+                padding: 16px 20px;
+                font-size: 0.95rem;
+            }
+            .alg-table th, .alg-table td {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+            .header-icons {
+                gap: 16px;
+                font-size: 1.2rem;
+            }
+            .footer-signature .en {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-cube"></i>
+            </div>
+            <div>
+                <h1>روبیک ۴×۴</h1>
+                <span>آموزش گام‌به‌گام</span>
+            </div>
+        </div>
+        <div class="header-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-book-open"></i>
+            <i class="fas fa-user-astronaut"></i>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <h2><i class="fas fa-arrow-left"></i> 0 تا 100  <i class="fas fa-arrow-right"></i></h2>
+        <p>کامل‌ترین آموزش مکعب ۴ در ۴ — از ساخت مرکزها تا حل نهایی، با الگوریتم‌های کاربردی و نکات طلایی</p>
+        <div class="hero-badges">
+            <span class="hero-badge"><i class="fas fa-layer-group"></i> ۷ مرحله اصلی</span>
+            <span class="hero-badge"><i class="fas fa-code"></i> ۲۰+ الگوریتم</span>
+            <span class="hero-badge"><i class="fas fa-infinity"></i> بدون محدودیت سنی</span>
+            <span class="hero-badge"><i class="fas fa-gem"></i> مناسب همه سطوح</span>
+        </div>
+    </section>
+
+    <!-- ===== مرحله ۱ ===== -->
+    <h2 class="section-title"><i class="fas fa-cube"></i> مرحله ۱: آشنایی با ساختار ۴×۴</h2>
+    <p class="section-sub">تفاوت‌ها با مکعب ۳×۳، لایه‌های داخلی و قطعات</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <i class="fas fa-arrows-alt-h"></i>
+            <h3>حرکت‌های داخلی</h3>
+            <p>لایه‌های داخلی (r, l, u, d, f, b) را یاد بگیرید. این حرکت‌ها پایه‌ی حل ۴×۴ هستند.</p>
+            <span class="step-tag">پایه</span>
+        </div>
+        <div class="card">
+            <i class="fas fa-shapes"></i>
+            <h3>مرکزها (Centers)</h3>
+            <p>هر وجه شامل ۴ قطعه مرکزی است. باید آن‌ها را به‌درستی کنار هم قرار دهید.</p>
+            <span class="step-tag">مرحله ۱</span>
+        </div>
+        <div class="card">
+            <i class="fas fa-link"></i>
+            <h3>لبه‌ها (Edges)</h3>
+            <p>هر لبه از دو قطعه تشکیل شده. جفت‌سازی لبه‌ها، کلید اصلی حل ۴×۴ است.</p>
+            <span class="step-tag">مرحله ۲</span>
+        </div>
+    </div>
+
+    <!-- ===== مرحله ۲ ===== -->
+    <h2 class="section-title"><i class="fas fa-circle"></i> مرحله ۲: حل مرکزها</h2>
+    <ul class="step-list">
+        <li><i class="fas fa-flag"></i> <strong>مرکز سفید:</strong> ۴ قطعه سفید را در یک وجه جمع کنید.</li>
+        <li><i class="fas fa-flag-checkered"></i> <strong>مرکز زرد:</strong> در وجه مقابل، مرکز زرد را تکمیل کنید.</li>
+        <li><i class="fas fa-palette"></i> <strong>مرکزهای جانبی:</strong> سبز، قرمز، آبی و نارنجی را به ترتیب بسازید.</li>
+        <li><i class="fas fa-lightbulb"></i> <strong>نکته:</strong> با الگوریتم‌های ساده، مرکزها را جابجا کنید بدون اینکه دیگر مرکزها به هم بریزند.</li>
+    </ul>
+
+    <table class="alg-table">
+        <thead>
+            <tr><th>الگوریتم</th><th>کاربرد</th><th>توضیح</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><span class="highlight">r U r'</span></td><td>جابجایی مرکز</td><td>انتقال یک قطعه مرکز از لایه راست به بالا</td></tr>
+            <tr><td><span class="highlight">r U2 r'</span></td><td>چرخش مرکز</td><td>تنظیم مرکزهای مجاور</td></tr>
+            <tr><td><span class="highlight">l' U' l</span></td><td>جابجایی معکوس</td><td>برای مرکزهای سمت چپ</td></tr>
+        </tbody>
+    </table>
+
+    <!-- ===== مرحله ۳ ===== -->
+    <h2 class="section-title"><i class="fas fa-arrows-left-right"></i> مرحله ۳: جفت‌سازی لبه‌ها</h2>
+    <div class="two-col">
+        <div class="info-box">
+            <h4><i class="fas fa-hand-holding-heart"></i> روش پایه</h4>
+            <p>با الگوریتم <span class="inline-code">d R F' U R' F d'</span> دو لبه را جفت کنید بدون آسیب به مرکزها.</p>
+            <p style="margin-top:14px;">همه ۱۲ جفت لبه را یکی‌یکی جفت‌سازی کنید تا مکعب به حالت ۳×۳ برسد.</p>
+        </div>
+        <div class="info-box">
+            <h4><i class="fas fa-magic"></i> روش جفت‌سازی همزمان</h4>
+            <p>با تکنیک‌های پیشرفته می‌توانید ۲ یا ۳ جفت لبه را همزمان جفت کنید.</p>
+            <p style="margin-top:14px;"><i class="fas fa-check-circle" style="color:#4caf50;"></i> پس از جفت‌سازی، مکعب را مانند یک ۳×۳ حل کنید.</p>
+        </div>
+    </div>
+
+    <!-- ===== مرحله ۴ ===== -->
+    <h2 class="section-title"><i class="fas fa-cubes"></i> مرحله ۴: حل به روش ۳×۳</h2>
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header"><span><i class="fas fa-cross"></i> صلیب سفید</span> <i class="fas fa-chevron-down"></i></div>
+            <div class="accordion-content">با الگوریتم‌های استاندارد ۳×۳ صلیب سفید را بسازید. (F R U R' U' F' و ...)</div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header"><span><i class="fas fa-layer-group"></i> لایه دوم</span> <i class="fas fa-chevron-down"></i></div>
+            <div class="accordion-content">لایه دوم را با روش (R U R' U') و (L' U' L U) کامل کنید.</div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header"><span><i class="fas fa-chess-queen"></i> لایه آخر (OLL & PLL)</span> <i class="fas fa-chevron-down"></i></div>
+            <div class="accordion-content">برای لایه آخر از الگوریتم‌های OLL و PLL استفاده کنید. ممکن است با پاریتی مواجه شوید.</div>
+        </div>
+    </div>
+
+    <!-- ===== مرحله ۵ ===== -->
+    <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> مرحله ۵: پاریتی (Parity)</h2>
+    <p class="section-sub">دو نوع پاریتی در ۴×۴: OLL Parity و PLL Parity</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <i class="fas fa-rotate-right"></i>
+            <h3>OLL Parity</h3>
+            <p>یک لبه به صورت معکوس قرار گرفته. الگوریتم:<br>
+            <span class="highlight" style="font-size:0.9rem; margin-top:8px; display:inline-block;">r U2 x r U2 r U2 r' U2 l U2 r' U2 r U2 r' U2 r'</span></p>
+            <span class="step-tag">ضروری</span>
+        </div>
+        <div class="card">
+            <i class="fas fa-arrows-spin"></i>
+            <h3>PLL Parity</h3>
+            <p>دو گوشه یا دو لبه جابجا شده‌اند. الگوریتم:<br>
+            <span class="highlight" style="font-size:0.9rem; margin-top:8px; display:inline-block;">r2 U2 r2 Uw2 r2 Uw2</span></p>
+            <span class="step-tag">پیشرفته</span>
+        </div>
+    </div>
+
+    <table class="alg-table">
+        <thead>
+            <tr><th>نوع پاریتی</th><th>الگوریتم</th><th>توضیح</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>OLL Parity</td><td><span class="highlight">r U2 x r U2 r U2 r' U2 l U2 r' U2 r U2 r' U2 r'</span></td><td>رفع پاریتی لایه آخر</td></tr>
+            <tr><td>PLL Parity</td><td><span class="highlight">r2 U2 r2 Uw2 r2 Uw2</span></td><td>رفع جابجایی گوشه‌ها/لبه‌ها</td></tr>
+        </tbody>
+    </table>
+
+    <!-- ===== مرحله ۶ ===== -->
+    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> مرحله ۶: تکنیک‌های تکمیلی</h2>
+    <div class="two-col">
+        <div class="info-box">
+            <h4><i class="fas fa-compass"></i> روش Yau</h4>
+            <p>روش محبوب برای اسپیدکوبینگ که در آن ابتدا ۳ مرکز و سپس ۴ جفت لبه ساخته می‌شوند. برای افزایش دقت و سرعت عالی است.</p>
+        </div>
+        <div class="info-box">
+            <h4><i class="fas fa-map"></i> روش Hoya</h4>
+            <p>مشابه Yau اما با ترتیب متفاوت مرکزها و لبه‌ها. برخی اسپیدکوبلرها این روش را ترجیح می‌دهند.</p>
+        </div>
+    </div>
+
+    <!-- ===== مرحله ۷ ===== -->
+    <h2 class="section-title"><i class="fas fa-heart"></i> مرحله ۷: تمرین و تثبیت</h2>
+    <p class="section-sub">با تمرین منظم، الگوریتم‌ها را در ذهن خود تثبیت کنید و حل ۴×۴ را به یک عادت لذت‌بخش تبدیل کنید.</p>
+
+    <div class="badge-group">
+        <span class="badge-soft"><i class="fas fa-check-circle"></i> روزانه ۵ بار تمرین</span>
+        <span class="badge-soft"><i class="fas fa-check-circle"></i> مرور الگوریتم‌های پاریتی</span>
+        <span class="badge-soft"><i class="fas fa-check-circle"></i> حل بدون نگاه به فرمول</span>
+        <span class="badge-soft"><i class="fas fa-check-circle"></i> آموزش به دیگران</span>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div>
+            <i class="fas fa-cube"></i> آموزش جامع روبیک ۴×۴ — از صفر تا صد
+            <span style="margin-right:20px;"><i class="fas fa-code"></i>  با تلاش روبیک 4×4 را با ما یاد بگیرید </span>
+        </div>
+        <div class="social">
+            <i class="fab fa-youtube"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-telegram"></i>
+            <i class="fab fa-github"></i>
+        </div>
+    </footer>
+
+    <!-- ===== ENGLISH SIGNATURE ===== -->
+    <div class="footer-signature">
+        <span class="en">
+            <i class="fas fa-cube"></i> with <i></i>  Parsa Azizi 91 <i class="fas fa-cube"></i>
+        </span>
+        <br>
+        <span style="font-size:0.75rem; color:#5a6588; font-weight:300; -webkit-text-fill-color:#5a6588;">
+            <i class="fas fa-code"></i> Full Stack Developer | Rubik's Cube Lover
+        </span>
+    </div>
+
+</div>
+<!-- پایان container -->
+
+</body>
+</html>
